@@ -96,7 +96,12 @@ export function SizeOnDiskStat({ size }: { size: AppSize }) {
       >
         <div className={`${playSectionClasses.GameStatIcon} ${playSectionClasses.PlaytimeIcon}`}>
           {/* Borrows the cloud icon's colour, since the drive icon is filled with currentColor */}
-          <IconsModule.HardDrive className={playSectionClasses.CloudIconSVG} />
+          <IconsModule.HardDrive
+            width="24"
+            height="24"
+            className={playSectionClasses.CloudIconSVG}
+            style={{ color: "rgb(var(--white50))", fill: "currentColor", flexShrink: 0 }}
+          />
         </div>
         <div className={playSectionClasses.GameStatRight}>
           <div className={playSectionClasses.PlayBarLabel}>{label}</div>
