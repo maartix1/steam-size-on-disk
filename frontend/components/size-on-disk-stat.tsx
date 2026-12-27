@@ -8,7 +8,6 @@ import type { AppSize } from "../app-sizes";
 import { openAppFolder } from "../open-app-folder";
 import { getSetting } from "../settings";
 
-
 /** Whether a function's source has `text` as a string literal, as minifiers quote with `"`, `'` or a backtick. */
 const hasString = (source: string, text: string) => new RegExp("[\"'`]" + text + "[\"'`]").test(source);
 
@@ -94,42 +93,24 @@ export function SizeOnDiskStat({ size }: { size: AppSize }) {
         className={`${playSectionClasses.GameStat} ${playSectionClasses.LastPlayed} Panel`}
         style={{ cursor: "pointer" }}
       >
-        <div className={`${playSectionClasses.GameStatIcon} ${playSectionClasses.PlaytimeIcon}`}>
+        <div className={playSectionClasses.GameStatIcon}>
           <svg
-            viewBox="0 0 256 256"
+            viewBox="0 0 24 24"
             width="24"
             height="24"
-            role="img"
-            aria-label="Size on disk"
+            aria-hidden="true"
+            focusable="false"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <rect width="256" height="256" fill="#000" />
             <path
-              fill="#fff"
-              d="M60 46h136c8 0 14 6 16 14l22 136c2 11-6 18-17 18H39c-11 0-19-7-17-18L44 60c2-8 8-14 16-14Zm1 12L40 194c-1 5 1 8 6 8h164c5 0 7-3 6-8L195 58H61Z"
+              d="M3.5 5.5h17a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
             />
-            <path
-              fill="#fff"
-              d="M61 46h134c8 0 14 6 16 14l22 136c2 11-6 18-17 18H40c-11 0-19-7-17-18L45 60c2-8 8-14 16-14Z"
-            />
-            <path
-              fill="#000"
-              d="M61 58 40 194c-1 5 1 8 6 8h164c5 0 7-3 6-8L195 58c-1-3-3-4-6-4H67c-3 0-5 1-6 4Z"
-            />
-            <circle cx="128" cy="111" r="58" fill="#fff" />
-            <circle cx="128" cy="111" r="52" fill="#000" />
-            <circle cx="128" cy="107" r="21" fill="#fff" />
-            <circle cx="128" cy="107" r="10" fill="#000" />
-            <path d="M137 128 103 154l-9 13 13 9 13-9 42-38Z" fill="#fff" />
-            <circle cx="104" cy="165" r="16" fill="#fff" />
-            <circle cx="104" cy="165" r="9" fill="#000" />
-            <circle cx="77" cy="60" r="7" fill="#000" />
-            <circle cx="179" cy="60" r="7" fill="#000" />
-            <circle cx="56" cy="171" r="7" fill="#000" />
-            <circle cx="199" cy="171" r="7" fill="#000" />
-            <path d="M40 186h176v12H40z" fill="#fff" />
-            <path d="M44 190h168v10H44z" fill="#000" />
-            <rect x="172" y="193" width="24" height="6" rx="3" fill="#fff" />
+            <path d="M2.5 10h19" fill="none" stroke="currentColor" strokeWidth="1.7" />
+            <circle cx="18.5" cy="14.8" r="1.1" fill="currentColor" />
+            <circle cx="15.2" cy="14.8" r="1.1" fill="currentColor" />
           </svg>
         </div>
         <div className={playSectionClasses.GameStatRight}>
