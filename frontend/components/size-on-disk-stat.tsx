@@ -9,8 +9,11 @@ import type { AppSize } from "../app-sizes";
 import { openAppFolder } from "../open-app-folder";
 import { getSetting } from "../settings";
 
+// Replace the placeholder after "base64," with the image's Base64 data.
+const SIZE_ICON_DATA_URI = "data:image/jpeg;base64,WKLEJ_TUTAJ_BASE64";
+
 /** Whether a function's source has `text` as a string literal, as minifiers quote with `"`, `'` or a backtick. */
-const hasString = (source: string, text: string) => new RegExp(`["'\`]${text}["'\`]`).test(source);
+const hasString = (source: string, text: string) => new RegExp(`["'\\`] ${text}["'\\`]`.replace(" ", "")).test(source);
 
 // Older Steam builds inline the "Tera" prefix, newer ones move it into a helper
 export const formatBytes: (bytes: number, decimals: number) => string =
@@ -19,7 +22,7 @@ export const formatBytes: (bytes: number, decimals: number) => string =
     return s && hasString(s, "bytes") && hasString(s, "_PerSecond");
   }) ?? findModuleExport((e) => e?.toString?.() && hasString(e.toString(), "Tera"));
 const localize = findModuleExport((e) =>
-  e?.toString?.()?.match(/\.LocalizeString\([a-zA-Z_$][\w$]*\)/),
+  e?.toString?.()?.match(/\\.LocalizeString\\([a-zA-Z_$][\\w$]*\\)/),
 );
 const Tooltip = findModuleDetailsByExport((m) => {
   const s = m?.toString?.();
@@ -95,8 +98,11 @@ export function SizeOnDiskStat({ size }: { size: AppSize }) {
         style={{ cursor: "pointer" }}
       >
         <div className={`${playSectionClasses.GameStatIcon} ${playSectionClasses.PlaytimeIcon}`}>
-          {/* Borrows the cloud icon's colour, since the drive icon is filled with currentColor */}
-          <IconsModule.HardDrive className={playSectionClasses.CloudIconSVG} />
+          <img
+            src={SIZE_ICON_DATA_URI}
+            alt=""
+            style={{ width: "24px", height: "24px", objectFit: "contain" }}
+          />
         </div>
         <div className={playSectionClasses.GameStatRight}>
           <div className={playSectionClasses.PlayBarLabel}>{label}</div>
