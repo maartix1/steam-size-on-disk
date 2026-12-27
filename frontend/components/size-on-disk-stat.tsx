@@ -93,26 +93,14 @@ export function SizeOnDiskStat({ size }: { size: AppSize }) {
         className={`${playSectionClasses.GameStat} ${playSectionClasses.LastPlayed} Panel`}
         style={{ cursor: "pointer" }}
       >
-        <div
-          className={playSectionClasses.GameStatIcon}
-          aria-hidden="true"
-          style={{
-            width: "24px",
-            height: "24px",
-            boxSizing: "border-box",
-            border: "2px solid currentColor",
-            borderRadius: "3px",
-            padding: "3px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ height: "3px", background: "currentColor", borderRadius: "1px" }} />
-          <div style={{ display: "flex", justifyContent: "flex-end", gap: "3px" }}>
-            <span style={{ width: "3px", height: "3px", borderRadius: "50%", background: "currentColor" }} />
-            <span style={{ width: "3px", height: "3px", borderRadius: "50%", background: "currentColor" }} />
-          </div>
+        <div className={playSectionClasses.GameStatIcon}>
+          <img
+            src="https://raw.githubusercontent.com/maartix1/steam-size-on-disk/main/frontend/assets/size-icon.webp"
+            alt=""
+            width="24"
+            height="24"
+            style={{ objectFit: "contain" }}
+          />
         </div>
         <div className={playSectionClasses.GameStatRight}>
           <div className={playSectionClasses.PlayBarLabel}>{label}</div>
