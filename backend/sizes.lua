@@ -1,6 +1,7 @@
 --# selene: allow(unused_variable)
 local fs = require("fs")
 local log = require("log")
+local millennium = require("millennium")
 
 ---@class FolderMeasurement
 ---@field total_size integer Sum of every file's size, in bytes
@@ -91,4 +92,18 @@ function MeasureFolder(path)
     file_count = file_count,
     last_write_time = last_write_time,
   }
+end
+
+
+---@ffi
+---Read the bundled size icon as a byte array for the frontend.
+---@return integer[]|nil bytes
+function GetSizeIconBytes()
+  local data = millennium.assets.read("frontend/assets/size-icon.webp")
+  if not data then
+    log.warn("Bundled size icon was not found")
+    return nil
+  end
+
+  return { data:byte(1, #data) }
 end

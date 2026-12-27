@@ -18,3 +18,6 @@ output_path = "auto"
 [dev]
 auto_restart = true
 reload_steamui_when = "both"
+
+[assets]
+resources = ["frontend/assets/size-icon.webp"]
