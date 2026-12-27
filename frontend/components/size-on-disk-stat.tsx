@@ -12,7 +12,7 @@ import { getSetting } from "../settings";
 const SIZE_ICON_DATA_URI = "data:image/jpeg;base64,WKLEJ_TUTAJ_BASE64";
 
 /** Whether a function's source has \`text\` as a string literal, as minifiers quote with \`"\`, \`'\` or a backtick. */
-const hasString = (source: string, text: string) => new RegExp(\`["'\\\\\`]\${text}["'\\\\\`]\`).test(source);
+const hasString = (source: string, text: string) => new RegExp(`["'\\`]${text}["'\\`]`).test(source);
 
 // Older Steam builds inline the "Tera" prefix, newer ones move it into a helper
 export const formatBytes: (bytes: number, decimals: number) => string =
@@ -21,7 +21,7 @@ export const formatBytes: (bytes: number, decimals: number) => string =
     return s && hasString(s, "bytes") && hasString(s, "_PerSecond");
   }) ?? findModuleExport((e) => e?.toString?.() && hasString(e.toString(), "Tera"));
 const localize = findModuleExport((e) =>
-  e?.toString?.()?.match(/\\.LocalizeString\\([a-zA-Z_$][\\w$]*\\)/),
+  e?.toString?.()?.match(/\.LocalizeString\([a-zA-Z_$][\w$]*\)/),
 );
 const Tooltip = findModuleDetailsByExport((m) => {
   const s = m?.toString?.();
