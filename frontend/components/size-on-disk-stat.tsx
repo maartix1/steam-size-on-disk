@@ -1,34 +1,16 @@
-import { useEffect, useState } from "react";
 import {
   EAppType,
   findModuleDetailsByExport,
   findModuleExport,
+  IconsModule,
   playSectionClasses,
 } from "millennium";
 import type { AppSize } from "../app-sizes";
 import { openAppFolder } from "../open-app-folder";
 import { getSetting } from "../settings";
 
-let sizeIconUrlPromise: Promise<string | undefined> | undefined;
-
-function loadSizeIconUrl() {
-  sizeIconUrlPromise ??= backend
-    .GetSizeIconBytes()
-    .then((bytes: number[] | null) => {
-      if (!bytes?.length) return undefined;
-      const image = new Blob([new Uint8Array(bytes)], { type: "image/webp" });
-      return URL.createObjectURL(image);
-    })
-    .catch((error: unknown) => {
-      console.warn("Failed to load bundled size icon", error);
-      return undefined;
-    });
-
-  return sizeIconUrlPromise;
-}
-
 /** Whether a function's source has `text` as a string literal, as minifiers quote with `"`, `'` or a backtick. */
-const hasString = (source: string, text: string) => new RegExp("[\"'`]" + text + "[\"'`]").test(source);
+const hasString = (source: string, text: string) => new RegExp(`["'\`]${text}["'\`]`).test(source);
 
 // Older Steam builds inline the "Tera" prefix, newer ones move it into a helper
 export const formatBytes: (bytes: number, decimals: number) => string =
@@ -68,16 +50,6 @@ function SizeBreakdownLine({ label, bytes }: { label: string; bytes: number }) {
 
 export function SizeOnDiskStat({ size }: { size: AppSize }) {
   const { appId, totalSize, dlcSize, workshopSize, shaderSize } = size;
-  const [sizeIconUrl, setSizeIconUrl] = useState<string>();
-  useEffect(() => {
-    let mounted = true;
-    loadSizeIconUrl().then((url) => {
-      if (mounted && url) setSizeIconUrl(url);
-    });
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   // The only "Size on Disk" translation is for sorting, which only reads right in
   // English, so other languages get the plainer "Size" instead
@@ -122,14 +94,9 @@ export function SizeOnDiskStat({ size }: { size: AppSize }) {
         className={`${playSectionClasses.GameStat} ${playSectionClasses.LastPlayed} Panel`}
         style={{ cursor: "pointer" }}
       >
-        <div className={playSectionClasses.GameStatIcon}>
-          <img
-            src={sizeIconUrl}
-            alt=""
-            width="24"
-            height="24"
-            style={{ objectFit: "contain" }}
-          />
+        <div className={`${playSectionClasses.GameStatIcon} ${playSectionClasses.PlaytimeIcon}`}>
+          {/* Borrows the cloud icon's colour, since the drive icon is filled with currentColor */}
+          <IconsModule.HardDrive className={playSectionClasses.CloudIconSVG} />
         </div>
         <div className={playSectionClasses.GameStatRight}>
           <div className={playSectionClasses.PlayBarLabel}>{label}</div>
