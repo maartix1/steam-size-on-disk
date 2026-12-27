@@ -10,7 +10,7 @@ import { openAppFolder } from "../open-app-folder";
 import { getSetting } from "../settings";
 
 /** Whether a function's source has `text` as a string literal, as minifiers quote with `"`, `'` or a backtick. */
-const hasString = (source: string, text: string) => new RegExp("[\"'`]"+ text + "[\"'`]").test(source);
+const hasString = (source: string, text: string) => new RegExp("[\"'`]" + text + "[\"'`]").test(source);
 
 // Older Steam builds inline the "Tera" prefix, newer ones move it into a helper
 export const formatBytes: (bytes: number, decimals: number) => string =
