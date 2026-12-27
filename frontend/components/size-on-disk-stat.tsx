@@ -93,25 +93,26 @@ export function SizeOnDiskStat({ size }: { size: AppSize }) {
         className={`${playSectionClasses.GameStat} ${playSectionClasses.LastPlayed} Panel`}
         style={{ cursor: "pointer" }}
       >
-        <div className={playSectionClasses.GameStatIcon}>
-          <svg
-            viewBox="0 0 24 24"
-            width="24"
-            height="24"
-            aria-hidden="true"
-            focusable="false"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M3.5 5.5h17a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-            />
-            <path d="M2.5 10h19" fill="none" stroke="currentColor" strokeWidth="1.7" />
-            <circle cx="18.5" cy="14.8" r="1.1" fill="currentColor" />
-            <circle cx="15.2" cy="14.8" r="1.1" fill="currentColor" />
-          </svg>
+        <div
+          className={playSectionClasses.GameStatIcon}
+          aria-hidden="true"
+          style={{
+            width: "24px",
+            height: "24px",
+            boxSizing: "border-box",
+            border: "2px solid currentColor",
+            borderRadius: "3px",
+            padding: "3px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+          }}
+        >
+          <div style={{ height: "3px", background: "currentColor", borderRadius: "1px" }} />
+          <div style={{ display: "flex", justifyContent: "flex-end", gap: "3px" }}>
+            <span style={{ width: "3px", height: "3px", borderRadius: "50%", background: "currentColor" }} />
+            <span style={{ width: "3px", height: "3px", borderRadius: "50%", background: "currentColor" }} />
+          </div>
         </div>
         <div className={playSectionClasses.GameStatRight}>
           <div className={playSectionClasses.PlayBarLabel}>{label}</div>
