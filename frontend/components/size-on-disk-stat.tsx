@@ -2,7 +2,6 @@ import {
   EAppType,
   findModuleDetailsByExport,
   findModuleExport,
-  IconsModule,
   playSectionClasses,
 } from "millennium";
 import type { AppSize } from "../app-sizes";
@@ -11,16 +10,16 @@ import { getSetting } from "../settings";
 
 // Replace the placeholder after "base64," with the image's Base64 data.
 const SIZE_ICON_DATA_URI = "data:image/jpeg;base64,WKLEJ_TUTAJ_BASE64";
-const hasString = (source: string, text: string) => new RegExp(`["'\\`]${text}["'\\`]`).test(source);
-/** Whether a function's source has `text` as a string literal, as minifiers quote with `"`, `'` or a backtick. */
-const hasString = (source: string, text: string) => new RegExp(`["'\\`] ${text}["'\\`]`.replace(" ", "")).test(source);
+
+/** Whether a function's source has \`text\` as a string literal, as minifiers quote with \`"\`, \`'\` or a backtick. */
+const hasString = (source: string, text: string) => new RegExp(\`["'\\\\\`]\${text}["'\\\\\`]\`).test(source);
 
 // Older Steam builds inline the "Tera" prefix, newer ones move it into a helper
 export const formatBytes: (bytes: number, decimals: number) => string =
   findModuleExport((e) => {
     const s = e?.toString?.();
     return s && hasString(s, "bytes") && hasString(s, "_PerSecond");
-  e?.toString?.()?.match(/\.LocalizeString\([a-zA-Z_$][\w$]*\)/),
+  }) ?? findModuleExport((e) => e?.toString?.() && hasString(e.toString(), "Tera"));
 const localize = findModuleExport((e) =>
   e?.toString?.()?.match(/\\.LocalizeString\\([a-zA-Z_$][\\w$]*\\)/),
 );
@@ -38,7 +37,7 @@ const getNavigator = findModuleExport((e) =>
 );
 
 // Steam keys its app type strings by the EAppType value in hex, DLC's being _20
-const APPLICATION_LABEL = `#AppType_Singular_${EAppType.Application.toString(16)}`;
+const APPLICATION_LABEL = \`#AppType_Singular_\${EAppType.Application.toString(16)}\`;
 
 /** One line of the tooltip's breakdown, left out when it's zero. */
 function SizeBreakdownLine({ label, bytes }: { label: string; bytes: number }) {
@@ -74,7 +73,7 @@ export function SizeOnDiskStat({ size }: { size: AppSize }) {
         // Non-Steam apps have no install folder to name, so their own folder
         // path is all there is to point at
         size.folderLabel && size.driveName
-          ? `${size.folderLabel} (${size.driveName})`
+          ? \`\${size.folderLabel} (\${size.driveName})\`
           : size.folderPath,
       )}
       <br />
@@ -94,10 +93,10 @@ export function SizeOnDiskStat({ size }: { size: AppSize }) {
           if (getSetting("openFolderOnClick", false) && (await openAppFolder(size))) return;
           navigator?.AppProperties(appId, "localfiles");
         }}
-        className={`${playSectionClasses.GameStat} ${playSectionClasses.LastPlayed} Panel`}
+        className={\`\${playSectionClasses.GameStat} \${playSectionClasses.LastPlayed} Panel\`}
         style={{ cursor: "pointer" }}
       >
-        <div className={`${playSectionClasses.GameStatIcon} ${playSectionClasses.PlaytimeIcon}`}>
+        <div className={\`\${playSectionClasses.GameStatIcon} \${playSectionClasses.PlaytimeIcon}\`}>
           <img
             src={SIZE_ICON_DATA_URI}
             alt=""
@@ -107,7 +106,7 @@ export function SizeOnDiskStat({ size }: { size: AppSize }) {
         <div className={playSectionClasses.GameStatRight}>
           <div className={playSectionClasses.PlayBarLabel}>{label}</div>
           <div
-            className={`${playSectionClasses.PlayBarDetailLabel} ${playSectionClasses.LastPlayedInfo}`}
+            className={\`\${playSectionClasses.PlayBarDetailLabel} \${playSectionClasses.LastPlayedInfo}\`}
           >
             {total}
           </div>
